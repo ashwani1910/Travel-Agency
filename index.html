@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Agency</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background: #009688;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background: #00796B;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 { color: #00796B; }
+    .packages, .tips, .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    form input, form select, form textarea, form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    form button {
+      background: #009688;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    footer {
+      background: #00796B;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Travel Agency</h1>
+    <p>Your gateway to unforgettable journeys</p>
+  </header>
+
+  <nav>
+    <a href="#packages">Packages</a>
+    <a href="#booking">Booking</a>
+    <a href="#tips">Travel Tips</a>
+    <a href="#gallery">Gallery</a>
+  </nav>
+    <section id="packages">
+    <h2>Tour Packages</h2>
+    <div class="packages">
+      <div class="card">
+        <img src="https://plus.unsplash.com/premium_photo-1726873432906-78a9a7c4975b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGFyYWRpc2UlMjBiZWFjaHxlbnwwfHwwfHx8MA%3D%3D" alt="Beach">
+        <h3>Beach Paradise</h3>
+        <p>5 days in Goa with luxury stay.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.stockcake.com/public/5/5/7/557ca58d-ac58-447d-9085-ee80eb07dbd0_large/mountain-adventure-awaits-stockcake.jpg" alt="Mountains">
+        <h3>Mountain Adventure</h3>
+        <p>7 days trekking in the Himalayas.</p>
+      </div>
+      <div class="card">
+        <img src="https://media1.thrillophilia.com/filestore/smtpkmtfxqcyweyxyqdpbihj9itx_shutterstock_1011270001.jpg?w=auto&h=600" alt="City">
+        <h3>City Explorer</h3>
+        <p>3 days exploring Paris highlights.</p>
+      </div>
+    </div>
+  </section>
+  <section id="booking">
+    <h2>Book Your Trip</h2>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <select id="package" required>
+        <option value="">Select Package</option>
+        <option>Beach Paradise</option>
+        <option>Mountain Adventure</option>
+        <option>City Explorer</option>
+      </select>
+      <input type="date" id="date" required>
+      <textarea id="notes" placeholder="Special requests"></textarea>
+      <button type="submit">Submit Booking</button>
+    </form>
+    <p id="confirmation" style="color:green; font-weight:bold;"></p>
+  </section>
+  <section id="tips">
+    <h2>Travel Tips</h2>
+    <div class="tips">
+      <div class="card">
+        <h3>Packing Light</h3>
+        <p>Carry versatile clothing and essentials only.</p>
+      </div>
+      <div class="card">
+        <h3>Stay Hydrated</h3>
+        <p>Always keep a water bottle handy.</p>
+      </div>
+      <div class="card">
+        <h3>Local Culture</h3>
+        <p>Respect traditions and learn basic phrases.</p>
+      </div>
+    </div>
+  </section>
+  <section id="gallery">
+    <h2>Destination Gallery</h2>
+    <div class="gallery">
+      <img src="https://media.istockphoto.com/id/1164329797/photo/hindu-sadhu-sitting-on-a-boat-overlooking-varanasi-city-architecture-at-sunset.jpg?s=612x612&w=0&k=20&c=LbpIHRo7kGT7dbUr6b6UuD1d6P0yCaKZ2lbqo3TY988=" alt="India">
+      <img src="https://t3.ftcdn.net/jpg/01/77/14/32/360_F_177143288_8yenhiFQr1zX6gi8QDK6zeaLztDgxtuw.jpg" alt="Himalayas">
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Travel Agency. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const confirmation = document.getElementById('confirmation');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const pkg = document.getElementById('package').value;
+      confirmation.textContent = `Thank you ${name}! Your booking for "${pkg}" has been received.`;
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
